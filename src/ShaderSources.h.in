@@ -1,0 +1,6 @@
+#pragma once
+
+// CMake fills this in from the .glsl files, so the program does not need them at run time.
+inline constexpr const char* VertexShaderSource = R"glsl(@VERTEX_SHADER@)glsl";
+
+inline constexpr const char* FragmentShaderSource = R"glsl(@FRAGMENT_SHADER@)glsl";
