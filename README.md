@@ -1,67 +1,57 @@
 # Pong
 
-A classic Pong game built from scratch using **C++, OpenGL, and GLFW**.
+The classic arcade game in C++ and OpenGL. You play the left paddle against the computer, and the first to five points wins.
 
-The project focuses on fundamental game development concepts, graphics programming, physics, collision detection, and game loop architecture.
+![A game in progress](docs/screenshot.png)
 
-## Features
+## How it plays
 
-- OpenGL-based rendering
-- Player-controlled paddle
-- AI opponent
-- Ball physics and wall collisions
-- Paddle collision detection
-- Angle-based paddle bouncing
-- Predictive AI movement
-- Score tracking
-- Start, pause, and restart functionality
-- Game-over state
-- Delta-time-based movement
-
-## Tech Stack
-
-- C++20
-- OpenGL
-- GLFW
-- GLAD
-- CMake
-
-## Controls
+- The ball leaves the paddle at a steeper angle the further from the middle it hits, and gets faster with every hit.
+- The computer works out where the ball will arrive, including bounces off the walls. It moves a little slower than you, so it can be beaten.
 
 | Key | Action |
-|---|---|
-| W | Move paddle up |
-| S | Move paddle down |
-| Space | Start / pause |
+| --- | --- |
+| W or Up | Move up |
+| S or Down | Move down |
+| Space | Start or pause |
+| P | Pause |
 | R | Restart |
-| ESC | Exit |
+| Esc | Quit |
 
-## Build
+**Built with:** C++20, OpenGL 3.3, GLFW, GLAD, CMake
+
+## Build and run
+
+You need CMake 3.20 or later, a C++20 compiler and Git. CMake downloads GLFW.
+
+On Debian and Ubuntu, first install GLFW's build packages:
+
+```bash
+sudo apt install libwayland-dev libxkbcommon-dev xorg-dev
+```
+
+Then:
 
 ```bash
 cmake -S . -B build
-cmake --build build
+cmake --build build --config Release
 ```
 
-Run the generated executable from the build directory.
+The program is `build/Pong`, or `build\Release\Pong.exe` with Visual Studio. It runs from any folder.
 
-## What I Learned
+## Test
 
-- OpenGL rendering pipeline
-- Vertex buffers and vertex array objects
-- Shader programming
-- Uniform variables
-- Game loop architecture
-- Delta time
-- Collision detection
-- Basic game physics
-- AI movement and prediction
-- Organizing a C++ project using classes
+```bash
+ctest --test-dir build -C Release --output-on-failure
+```
 
-## Future Improvements
+## Code
 
-- Multiplayer networking
-- Sound effects
-- Particle effects
-- Improved UI
-- Difficulty levels
+| File | Purpose |
+| --- | --- |
+| `src/Match` | The rules: movement, bounces, score and the computer player |
+| `src/Renderer` | Draws a match |
+| `src/Font` | The pixel letters |
+| `src/Shader` | Compiles the shaders, which CMake puts into the program |
+| `src/Game` | Connects the window and the keyboard to the match |
+| `tests/` | Tests of the rules, without a window |
