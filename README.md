@@ -55,3 +55,7 @@ ctest --test-dir build -C Release --output-on-failure
 | `src/Shader` | Compiles the shaders, which CMake puts into the program |
 | `src/Game` | Connects the window and the keyboard to the match |
 | `tests/` | Tests of the rules, without a window |
+
+## License
+
+[MIT](LICENSE)
