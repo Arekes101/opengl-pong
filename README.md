@@ -65,5 +65,3 @@ Run the generated executable from the build directory.
 - Particle effects
 - Improved UI
 - Difficulty levels
-```
-
